@@ -1,16 +1,22 @@
 export interface Photo {
   id: string
-  url: string
-  thumbnailUrl: string
-  title: string
-  author?: string
-  tags?: string[]
-  createdAt?: Date
+  fileName: string
+  fileUrl: string
+  dateTaken: Date
+  description: string
+  filters?: {
+    tags?: string[]
+    colors?: Array<{
+      name: string
+      hex: string
+    }>
+  }
+  cameraProperties?: any
 }
 
 export interface SearchFilters {
   tags?: string[]
-  author?: string
+  colors?: string[]
   dateFrom?: Date
   dateTo?: Date
 }

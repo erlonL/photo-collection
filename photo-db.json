@@ -1,0 +1,68 @@
+{
+    "photos": [
+        {
+            "id": 1,
+            "fileName": "WhatsApp Image 2024-06-10 at 12.00.00 PM.jpeg",
+            "fileUrl": "photos/test.jpeg",
+            "dateTaken": "2024-06-10T12:00:00",
+            "description": "A vibrant image showcasing a beautiful landscape during sunset.",
+            "filters": {
+                "tags": [
+                    "landscape",
+                    "sunset",
+                    "nature",
+                    "vibrant"
+                ],
+                "colors": [
+                    {
+                        "label": "red",
+                        "hex": "#FF5733"
+                    },
+                    {
+                        "label": "orange",
+                        "hex": "#FF8D1A"
+                    },
+                    {
+                        "label": "yellow",
+                        "hex": "#FFC300"
+                    }
+                ]
+            },
+            "cameraProperties": {
+                "name": "Kodak Charmera"
+            }
+        },
+        {
+            "id": 2,
+            "fileName": "Mountain_View_2024.jpg",
+            "fileUrl": "photos/test2.jpg",
+            "dateTaken": "2024-05-15T08:30:00",
+            "description": "A breathtaking view of the mountains during spring.",
+            "filters": {
+                "tags": [
+                    "mountains",
+                    "spring",
+                    "nature",
+                    "scenic"
+                ],
+                "colors": [
+                    {
+                        "label": "green",
+                        "hex": "#28A745"
+                    },
+                    {
+                        "label": "blue",
+                        "hex": "#007BFF"
+                    },
+                    {
+                        "label": "white",
+                        "hex": "#FFFFFF"
+                    }
+                ]
+            },
+            "cameraProperties": {
+                "name": "Nikon D3500"
+            }
+        }
+    ]
+}

@@ -7,16 +7,17 @@ const emit = defineEmits<{
 }>()
 
 const selectedTags = ref<string[]>([])
-const author = ref('')
+const selectedColors = ref<string[]>([])
 const dateFrom = ref('')
 const dateTo = ref('')
 
 const availableTags = ['natureza', 'paisagem', 'retrato', 'urbano', 'animais']
+const availableColors = ['red', 'green', 'blue', 'yellow', 'black', 'white']
 
 const updateFilters = () => {
   emit('update:filters', {
     tags: selectedTags.value,
-    author: author.value || undefined,
+    colors: selectedColors.value,
     dateFrom: dateFrom.value ? new Date(dateFrom.value) : undefined,
     dateTo: dateTo.value ? new Date(dateTo.value) : undefined
   })
@@ -24,7 +25,7 @@ const updateFilters = () => {
 </script>
 
 <template>
-  <div class="filter-panel">
+  <div class="filter-panel flex flex-col gap-4 p-4">
     <h3>Filtros</h3>
     
     <div class="filter-group">
@@ -43,13 +44,18 @@ const updateFilters = () => {
     </div>
 
     <div class="filter-group">
-      <label>Autor</label>
-      <input
-        v-model="author"
-        type="text"
-        @input="updateFilters"
-        placeholder="Nome do autor"
-      />
+      <label>Cores</label>
+      <div class="colors">
+        <label v-for="color in availableColors" :key="color" class="color-option">
+          <input
+            type="checkbox"
+            :value="color"
+            v-model="selectedColors"
+            @change="updateFilters"
+          />
+          {{ color }}
+        </label>
+      </div>
     </div>
 
     <div class="filter-group">

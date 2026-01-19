@@ -1,85 +1,86 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted } from 'vue'
 import SearchBar from '../components/SearchBar.vue'
 import FilterPanel from '../components/FilterPanel.vue'
 import PhotoGrid from '../components/PhotoGrid.vue'
-import type { Photo, SearchFilters } from '../types/photo'
+import { usePhotoSearch } from '../composables/usePhotoSearch'
+import type { SearchFilters } from '../types/photo'
 
-const photos = ref<Photo[]>([])
-const loading = ref(false)
-const filters = ref<Partial<SearchFilters>>({})
+const { 
+  loading, 
+  filteredPhotos, 
+  updateFilters, 
+  updateSearchQuery,
+  setPhotos 
+} = usePhotoSearch()
 
-const handleSearch = async (query: string) => {
+// Carrega as fotos da pasta ao montar o componente
+onMounted(async () => {
   loading.value = true
-  // Aqui você faria a chamada à API
-  // Por enquanto, dados mockados:
-  setTimeout(() => {
-    photos.value = [
-      { id: '1', url: 'https://picsum.photos/400/300', thumbnailUrl: 'https://picsum.photos/400/300', title: 'Foto 1' },
-      { id: '2', url: 'https://picsum.photos/400/301', thumbnailUrl: 'https://picsum.photos/400/301', title: 'Foto 2' },
-      { id: '3', url: 'https://picsum.photos/400/302', thumbnailUrl: 'https://picsum.photos/400/302', title: 'Foto 3' },
-    ]
+  try {
+    // Aqui você deve implementar a leitura das fotos da pasta
+    // Por exemplo, usando Electron API ou uma chamada ao backend
+    // const photos = await loadPhotosFromFolder()
+    // setPhotos(photos)
+    
+    // Mock temporário:
+    setPhotos([
+      { 
+        id: '1', 
+        fileName: 'sunset.jpg',
+        fileUrl: 'https://picsum.photos/400/300', 
+        dateTaken: new Date('2024-01-15'),
+        description: 'Beautiful sunset',
+        filters: {
+          tags: ['nature', 'sunset'],
+          colors: [{ name: 'orange', hex: '#FFA500' }]
+        }
+      },
+      { 
+        id: '2', 
+        fileName: 'ocean.jpg',
+        fileUrl: 'https://picsum.photos/400/301', 
+        dateTaken: new Date('2024-02-20'),
+        description: 'Ocean view',
+        filters: {
+          tags: ['nature', 'ocean'],
+          colors: [{ name: 'blue', hex: '#0000FF' }]
+        }
+      },
+    ])
+  } finally {
     loading.value = false
-  }, 1000)
+  }
+})
+
+const handleSearch = (query: string) => {
+  updateSearchQuery(query)
 }
 
-const updateFilters = (newFilters: Partial<SearchFilters>) => {
-  filters.value = { ...filters.value, ...newFilters }
-  // Reexecutar pesquisa com novos filtros
+const handleUpdateFilters = (newFilters: Partial<SearchFilters>) => {
+  updateFilters(newFilters)
 }
 </script>
 
 <template>
-  <div class="search-view">
-    <div class="search-header">
-      <h1>Pesquisar Imagens</h1>
-      <SearchBar @search="handleSearch" />
+  <div class="bg-slate-300 w-screen min-h-screen p-4 flex flex-row gap-6">
+    <div class="flex flex-col">
+      <div>
+        <FilterPanel class="text-2xl text-slate-700 flex flex-col gap-4 p-4" @update:filters="handleUpdateFilters" />
+      </div>
     </div>
 
-    <div class="search-content">
-      <aside class="filters">
-        <FilterPanel @update:filters="updateFilters" />
-      </aside>
-
-      <main class="results">
-        <PhotoGrid :photos="photos" :loading="loading" />
+    <div id="search-content">
+      <main id="results" class="w-full">
+        <PhotoGrid :photos="filteredPhotos" :loading="loading" />
       </main>
     </div>
   </div>
 </template>
 
 <style scoped>
-.search-view {
-  padding: 2rem;
+#search-content aside {
+  background-color: aquamarine;
 }
 
-.search-header {
-  margin-bottom: 2rem;
-}
-
-.search-header h1 {
-  margin-bottom: 1.5rem;
-}
-
-.search-content {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  gap: 2rem;
-}
-
-.filters {
-  position: sticky;
-  top: 80px;
-  height: fit-content;
-}
-
-@media (max-width: 768px) {
-  .search-content {
-    grid-template-columns: 1fr;
-  }
-  
-  .filters {
-    position: static;
-  }
-}
 </style>

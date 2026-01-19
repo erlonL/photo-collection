@@ -23,7 +23,9 @@ const props = defineProps<{
       <PhotoCard
         v-for="photo in photos"
         :key="photo.id"
-        :img-url="photo.thumbnailUrl"
+        :img-url="photo.fileUrl"
+        :title="photo.fileName"
+        :description="photo.description"
       />
     </div>
   </div>
@@ -45,6 +47,7 @@ const props = defineProps<{
   text-align: center;
   padding: 3rem;
   color: #6b7280;
+  font-size: 1.125rem;
 }
 
 @media (max-width: 768px) {

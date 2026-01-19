@@ -1,29 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-
-const emit = defineEmits<{
-  search: [query: string]
-}>()
-
-const searchQuery = ref('')
-
-const handleSearch = () => {
-  emit('search', searchQuery.value)
-}
 </script>
 
 <template>
   <div class="search-bar">
-    <input
-      v-model="searchQuery"
-      type="text"
-      placeholder="Pesquisar imagens..."
-      class="search-input"
-      @keyup.enter="handleSearch"
-    />
-    <button @click="handleSearch" class="search-button">
-      Pesquisar
-    </button>
   </div>
 </template>
 
