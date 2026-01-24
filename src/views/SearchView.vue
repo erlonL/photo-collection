@@ -47,6 +47,61 @@ onMounted(async () => {
           colors: [{ name: 'blue', hex: '#0000FF' }]
         }
       },
+      {
+        id: '3', 
+        fileName: 'city.jpg',
+        fileUrl: 'https://picsum.photos/400/302', 
+        dateTaken: new Date('2024-03-10'),
+        description: 'City skyline',
+        filters: {
+          tags: ['urban', 'city'],
+          colors: [{ name: 'gray', hex: '#808080' }]
+        },
+      },
+      {
+        id: '4', 
+        fileName: 'forest.jpg',
+        fileUrl: 'https://picsum.photos/400/303', 
+        dateTaken: new Date('2024-04-05'),
+        description: 'Green forest',
+        filters: {
+          tags: ['nature', 'forest'],
+          colors: [{ name: 'green', hex: '#008000' }]
+        },
+      },
+      {
+        id: '5', 
+        fileName: 'mountains.jpg',
+        fileUrl: 'https://picsum.photos/400/304', 
+        dateTaken: new Date('2024-05-12'),
+        description: 'Mountain range',
+        filters: {
+          tags: ['nature', 'mountains'],
+          colors: [{ name: 'brown', hex: '#A52A2A' }]
+        },
+      },
+      {
+        id: '6', 
+        fileName: 'desert.jpg',
+        fileUrl: 'https://picsum.photos/400/305', 
+        dateTaken: new Date('2024-06-18'),
+        description: 'Desert landscape',
+        filters: {
+          tags: ['nature', 'desert'],
+          colors: [{ name: 'yellow', hex: '#FFFF00' }]
+        },
+      },
+      {
+        id: '7', 
+        fileName: 'river.jpg',
+        fileUrl: 'https://picsum.photos/400/306', 
+        dateTaken: new Date('2024-07-22'),
+        description: 'Flowing river',
+        filters: {
+          tags: ['nature', 'river'],
+          colors: [{ name: 'blue', hex: '#0000FF' }]
+        },
+      }
     ])
   } finally {
     loading.value = false
