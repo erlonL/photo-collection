@@ -7,17 +7,19 @@ const emit = defineEmits<{
 }>()
 
 const selectedTags = ref<string[]>([])
-const selectedColors = ref<string[]>([])
+const selectedColors = ref<{ hex: string, label: string }[]>([])
 const dateFrom = ref('')
 const dateTo = ref('')
 
-const availableTags = ['natureza', 'paisagem', 'retrato', 'urbano', 'animais']
-const availableColors = ['red', 'green', 'blue', 'yellow', 'black', 'white']
+defineProps<{
+  availableTags: string[]
+  availableColors: { hex: string, label: string }[]
+}>()
 
 const updateFilters = () => {
   emit('update:filters', {
     tags: selectedTags.value,
-    colors: selectedColors.value,
+    colors: selectedColors.value.map(c => c.hex),
     dateFrom: dateFrom.value ? new Date(dateFrom.value) : undefined,
     dateTo: dateTo.value ? new Date(dateTo.value) : undefined
   })
@@ -46,14 +48,15 @@ const updateFilters = () => {
     <div class="filter-group">
       <label>Cores</label>
       <div class="colors">
-        <label v-for="color in availableColors" :key="color" class="color-option">
+        <label v-for="color in availableColors" :key="color.hex" class="color-option">
           <input
             type="checkbox"
             :value="color"
             v-model="selectedColors"
             @change="updateFilters"
           />
-          {{ color }}
+          <span class="color-swatch" :style="{ backgroundColor: color.hex }"></span>
+          {{ color.label }}
         </label>
       </div>
     </div>
@@ -107,5 +110,19 @@ const updateFilters = () => {
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
+}
+
+.color-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.color-swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid #e5e7eb;
 }
 </style>

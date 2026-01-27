@@ -7,7 +7,7 @@ export interface Photo {
   filters?: {
     tags?: string[]
     colors?: Array<{
-      name: string
+      label: string
       hex: string
     }>
   }
