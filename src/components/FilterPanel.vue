@@ -55,8 +55,7 @@ const updateFilters = () => {
             v-model="selectedColors"
             @change="updateFilters"
           />
-          <span class="color-swatch" :style="{ backgroundColor: color.hex }"></span>
-          {{ color.label }}
+          <span :style="{ color: color.hex }">{{ color.label }}</span>
         </label>
       </div>
     </div>
