@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import PhotoCard from './PhotoCard.vue'
+import PolaroidPhoto3D from "./PolaroidPhoto3D.vue";
 import type { Photo } from '../types/photo'
 
 const props = defineProps<{
@@ -52,6 +53,15 @@ onBeforeUnmount(() => {
     window.removeEventListener("resize", updateColumns);
   }
 });
+
+// add timestamp to photos to force re-render
+const photosWithTimestamps = computed(() => {
+  return props.photos.map(photo => ({
+    ...photo,
+    fileUrl: `${photo.fileUrl}?t=${Date.now()}`
+  }))
+})
+
 </script>
 
 <template>
@@ -64,12 +74,11 @@ onBeforeUnmount(() => {
   </div>
   
   <div v-else ref="containerRef" class="photo-grid" :style="gridStyle">
-    <PhotoCard
-      v-for="photo in photos"
+    <PolaroidPhoto3D
+      v-for="photo in photosWithTimestamps"
       :key="photo.id"
-      :img-url="photo.fileUrl"
-      :title="photo.fileName"
-      :description="photo.description"
+      :image-url="photo.fileUrl"
+      :back-text="photo.description"
     />
   </div>
 </template>
