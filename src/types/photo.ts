@@ -1,7 +1,7 @@
 export interface Photo {
   id: string
   fileName: string
-  fileUrl: string
+  imgUrl: string
   thumbUrl: string
   dateTaken: Date
   description: string
