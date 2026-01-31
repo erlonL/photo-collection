@@ -8,6 +8,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 const props = defineProps({
+  id: {
+    type: String,
+    required: true
+  },
   /**
    * URL or path to the photo image
    */
@@ -92,6 +96,7 @@ watch(() => props.autoRotateSpeed, (newValue) => {
 });
 
 function initScene() {
+  console.log('Container ref:', containerRef.value);
   if (!containerRef.value) return;
 
   // Scene setup

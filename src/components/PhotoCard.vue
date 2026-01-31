@@ -14,12 +14,6 @@ const toggleZoom = () => {
   position.value = { x: 0, y: 0 }
 }
 
-const handleWheel = (e: WheelEvent) => {
-  e.preventDefault()
-  const delta = e.deltaY > 0 ? -0.1 : 0.1
-  scale.value = Math.min(Math.max(0.5, scale.value + delta), 3)
-}
-
 watch(isZoomed, (newValue) => {
   if (newValue) {
     const handleEscape = (e: KeyboardEvent) => {
@@ -41,25 +35,32 @@ watch(isZoomed, (newValue) => {
   <div 
     id="img-container" 
     class="shadow-lg hover:scale-105 transition-transform duration-300 ease-in-out rounded-lg overflow-hidden"
-    :class="{ 'grayscale': isZoomed }"
+    :class="{ 'inset-0 bg-gray-500/60': isZoomed }"
   >
     <img :src="thumbUrl" alt="Photo" @click="toggleZoom" />
   </div>
 
   <!-- Overlay com imagem em zoom -->
-  <transition name="fade">
-    <div
-      v-if="isZoomed"
-      class="fixed bg-slate-950 inset-0 flex items-center justify-center z-50"
-      @wheel="handleWheel"
-    >
-      <PolaroidPhoto3D
-        :id="id"
-        :image-url="imgUrl"
-        :back-text="description"
-      />
-    </div>
-  </transition>
+  <Teleport to="body">
+    <transition name="fade">
+      <div v-if="isZoomed" class="fixed inset-0 z-50 justify-center items-center flex">
+        <!-- backdrop -->
+        <div
+          class="absolute inset-0 bg-slate-950/30 backdrop-blur-sm"
+          @click="isZoomed = false"
+        ></div>
+
+        <!-- content -->
+        <div class="z-10 flex h-5/6 w-8/12 items-center justify-center p-6">
+          <PolaroidPhoto3D
+            :id="id"
+            :imageUrl="imgUrl"
+            :backText="description"
+          />
+        </div>
+      </div>
+    </transition>
+  </Teleport>
 </template>
 
 <style scoped>

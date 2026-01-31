@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import PhotoCard from './PhotoCard.vue'
-import PolaroidPhoto3D from "./PolaroidPhoto3D.vue";
 import type { Photo } from '../types/photo'
 
 const props = defineProps<{
@@ -58,7 +57,7 @@ onBeforeUnmount(() => {
 const photosWithTimestamps = computed(() => {
   return props.photos.map(photo => ({
     ...photo,
-    fileUrl: `${photo.fileUrl}?t=${Date.now()}`
+    imgUrl: `${photo.imgUrl}?t=${Date.now()}`
   }))
 })
 
@@ -77,7 +76,7 @@ const photosWithTimestamps = computed(() => {
     <PhotoCard 
       v-for="photo in photosWithTimestamps" 
       :id="photo.id"
-      :imgUrl="photo.fileUrl" 
+      :imgUrl="photo.imgUrl" 
       :thumbUrl="photo.thumbUrl"
       :description="photo.description"
     />
