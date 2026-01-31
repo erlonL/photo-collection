@@ -6,8 +6,6 @@ defineProps<{ imgUrl: string }>()
 const isZoomed = ref(false)
 const scale = ref(1)
 const position = ref({ x: 0, y: 0 })
-const isDragging = ref(false)
-const dragStart = ref({ x: 0, y: 0 })
 
 const toggleZoom = () => {
   isZoomed.value = !isZoomed.value
@@ -20,45 +18,6 @@ const handleWheel = (e: WheelEvent) => {
   const delta = e.deltaY > 0 ? -0.1 : 0.1
   scale.value = Math.min(Math.max(0.5, scale.value + delta), 3)
 }
-
-const handleMouseDown = (e: MouseEvent) => {
-  e.stopPropagation()
-  isDragging.value = true
-  dragStart.value = {
-    x: e.clientX - position.value.x,
-    y: e.clientY - position.value.y
-  }
-}
-
-const handleMouseMove = (e: MouseEvent) => {
-  if (isDragging.value) {
-    position.value = {
-      x: e.clientX - dragStart.value.x,
-      y: e.clientY - dragStart.value.y
-    }
-  }
-}
-
-const handleMouseUp = () => {
-  isDragging.value = false
-}
-
-const handleImageClick = (e: MouseEvent) => {
-  e.stopPropagation()
-  // Alterna entre zoom in/out ao clicar na imagem
-  scale.value = scale.value === 1 ? 2 : 1
-}
-
-// Watch for dragging state to add/remove global listeners
-watch(isDragging, (newValue) => {
-  if (newValue) {
-    window.addEventListener('mousemove', handleMouseMove)
-    window.addEventListener('mouseup', handleMouseUp)
-  } else {
-    window.removeEventListener('mousemove', handleMouseMove)
-    window.removeEventListener('mouseup', handleMouseUp)
-  }
-})
 
 watch(isZoomed, (newValue) => {
   if (newValue) {
@@ -98,13 +57,10 @@ watch(isZoomed, (newValue) => {
         :src="imgUrl" 
         alt="Zoomed Photo" 
         class="zoomed max-w-full max-h-full rounded-lg shadow-lg select-none"
-        :class="isDragging ? 'cursor-grabbing' : 'cursor-grab'"
         :style="{ 
           transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
-          transition: isDragging ? 'none' : 'transform 0.2s'
+          transition: 'transform 0.2s'
         }"
-        @click="handleImageClick"
-        @mousedown="handleMouseDown"
       />
     </div>
   </transition>
