@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import PolaroidPhoto3D from "./PolaroidPhoto3D.vue";
 
-defineProps<{ imgUrl: string }>()
+defineProps<{ thumbUrl: string, imgUrl: string, description: string, id: string }>()
 
 const isZoomed = ref(false)
 const scale = ref(1)
@@ -42,25 +43,20 @@ watch(isZoomed, (newValue) => {
     class="shadow-lg hover:scale-105 transition-transform duration-300 ease-in-out rounded-lg overflow-hidden"
     :class="{ 'grayscale': isZoomed }"
   >
-    <img :src="imgUrl" alt="Photo" @click="toggleZoom" />
+    <img :src="thumbUrl" alt="Photo" @click="toggleZoom" />
   </div>
 
   <!-- Overlay com imagem em zoom -->
   <transition name="fade">
     <div
       v-if="isZoomed"
-      class="fixed bg-slate-950 inset-0 flex items-center justify-center z-50 cursor-zoom-out"
-      @click="toggleZoom"
+      class="fixed bg-slate-950 inset-0 flex items-center justify-center z-50"
       @wheel="handleWheel"
     >
-      <img 
-        :src="imgUrl" 
-        alt="Zoomed Photo" 
-        class="zoomed max-w-full max-h-full rounded-lg shadow-lg select-none"
-        :style="{ 
-          transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
-          transition: 'transform 0.2s'
-        }"
+      <PolaroidPhoto3D
+        :id="id"
+        :image-url="imgUrl"
+        :back-text="description"
       />
     </div>
   </transition>

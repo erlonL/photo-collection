@@ -74,11 +74,12 @@ const photosWithTimestamps = computed(() => {
   </div>
   
   <div v-else ref="containerRef" class="photo-grid" :style="gridStyle">
-    <PolaroidPhoto3D
-      v-for="photo in photosWithTimestamps"
-      :key="photo.id"
-      :image-url="photo.fileUrl"
-      :back-text="photo.description"
+    <PhotoCard 
+      v-for="photo in photosWithTimestamps" 
+      :id="photo.id"
+      :imgUrl="photo.fileUrl" 
+      :thumbUrl="photo.thumbUrl"
+      :description="photo.description"
     />
   </div>
 </template>
