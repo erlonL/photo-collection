@@ -51,7 +51,10 @@ const isColorSelected = (colorHex: string) => {
 }
 
 const getTagEmoji = (tag: string) => {
-  return tag.charAt(0)
+  // Get the first emoji or first character
+  const emojiRegex = /\p{Emoji_Presentation}|\p{Emoji}\uFE0F/u
+  const match = tag.match(emojiRegex)
+  return match ? match[0] : tag.charAt(0)
 }
 </script>
 
@@ -75,10 +78,10 @@ const getTagEmoji = (tag: string) => {
           :key="tag"
           :class="['tag-pill', { active: selectedTags.includes(tag), compact: !showFullTags }]"
           @click="toggleTag(tag)"
-          :title="tag"
         >
           <span v-if="showFullTags">{{ tag }}</span>
           <span v-else>{{ getTagEmoji(tag) }}</span>
+          <span v-if="!showFullTags" class="tag-tooltip">{{ tag }}</span>
         </button>
       </div>
     </div>
@@ -147,7 +150,7 @@ const getTagEmoji = (tag: string) => {
 }
 
 .tags.tags-compact {
-  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
 }
 
 .tag-pill {
@@ -163,6 +166,7 @@ const getTagEmoji = (tag: string) => {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
 }
 
 .tag-pill.compact {
@@ -183,6 +187,39 @@ const getTagEmoji = (tag: string) => {
   border-color: #3b82f6;
 }
 
+/* Tag Tooltip */
+.tag-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-0.5rem);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.tag-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+}
+
+.tag-pill:hover .tag-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-0.75rem);
+}
+
 .toggle-button {
   padding: 0.25rem 0.75rem;
   font-size: 0.75rem;
@@ -201,7 +238,7 @@ const getTagEmoji = (tag: string) => {
 /* Color Grid Styles */
 .color-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(43px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
   gap: 0.75rem;
 }
 
@@ -209,16 +246,16 @@ const getTagEmoji = (tag: string) => {
   position: relative;
   aspect-ratio: 1;
   border: 3px solid transparent;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   background: white;
   cursor: pointer;
-  padding: 0.5rem;
+  padding: 0.25rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
 }
 
 .color-button:hover {
-  transform: scale(1.05);
+  transform: scale(1.1);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 
@@ -233,7 +270,7 @@ const getTagEmoji = (tag: string) => {
 }
 
 .color-button.selected:hover {
-  transform: scale(1.1);
+  transform: scale(1.15);
 }
 
 .color-swatch {
