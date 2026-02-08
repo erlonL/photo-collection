@@ -105,13 +105,27 @@ const getTagEmoji = (tag: string) => {
     </div>
 
     <div class="filter-group">
-      <label>Data inicial</label>
-      <input v-model="dateFrom" type="date" @change="updateFilters" />
-    </div>
-
-    <div class="filter-group">
-      <label>Data final</label>
-      <input v-model="dateTo" type="date" @change="updateFilters" />
+      <label>Período</label>
+      <div class="date-range">
+        <div class="date-input-wrapper">
+          <label class="date-label">De</label>
+          <input 
+            v-model="dateFrom" 
+            type="date" 
+            class="date-input"
+            @change="updateFilters" 
+          />
+        </div>
+        <div class="date-input-wrapper">
+          <label class="date-label">Até</label>
+          <input 
+            v-model="dateTo" 
+            type="date" 
+            class="date-input"
+            @change="updateFilters" 
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -140,6 +154,72 @@ const getTagEmoji = (tag: string) => {
   padding: 0.5rem;
   border: 1px solid #e5e7eb;
   border-radius: 0.25rem;
+}
+
+/* Date Range Styles */
+.date-range {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.date-input-wrapper {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.date-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  margin: 0;
+}
+
+.date-input {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: white;
+  font-size: 0.875rem;
+  color: #1f2937;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.date-input:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.date-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.date-separator {
+  color: #9ca3af;
+  font-weight: 500;
+  font-size: 1.25rem;
+  padding-top: 1.25rem;
+  flex-shrink: 0;
 }
 
 .tags {
