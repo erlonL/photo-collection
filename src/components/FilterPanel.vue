@@ -10,6 +10,7 @@ const selectedTags = ref<string[]>([])
 const selectedColors = ref<{ hex: string, label: string }[]>([])
 const dateFrom = ref('')
 const dateTo = ref('')
+const showFullTags = ref(false)
 
 defineProps<{
   availableTags: string[]
@@ -24,6 +25,20 @@ const updateFilters = () => {
     dateTo: dateTo.value ? new Date(dateTo.value) : undefined
   })
 }
+
+const toggleTag = (tag: string) => {
+  const index = selectedTags.value.indexOf(tag)
+  if (index > -1) {
+    selectedTags.value.splice(index, 1)
+  } else {
+    selectedTags.value.push(tag)
+  }
+  updateFilters()
+}
+
+const getTagEmoji = (tag: string) => {
+  return tag.charAt(0)
+}
 </script>
 
 <template>
@@ -31,17 +46,26 @@ const updateFilters = () => {
     <h3>Filtros</h3>
     
     <div class="filter-group">
-      <label>Tags</label>
-      <div class="tags">
-        <label v-for="tag in availableTags" :key="tag" class="tag-option">
-          <input
-            type="checkbox"
-            :value="tag"
-            v-model="selectedTags"
-            @change="updateFilters"
-          />
-          {{ tag }}
-        </label>
+      <div class="flex items-center justify-between mb-2">
+        <label>Tags</label>
+        <button 
+          class="toggle-button"
+          @click="showFullTags = !showFullTags"
+        >
+          {{ showFullTags ? 'Mostrar menos' : 'Mostrar mais' }}
+        </button>
+      </div>
+      <div :class="['tags', { 'tags-compact': !showFullTags }]">
+        <button
+          v-for="tag in availableTags"
+          :key="tag"
+          :class="['tag-pill', { active: selectedTags.includes(tag), compact: !showFullTags }]"
+          @click="toggleTag(tag)"
+          :title="tag"
+        >
+          <span v-if="showFullTags">{{ tag }}</span>
+          <span v-else>{{ getTagEmoji(tag) }}</span>
+        </button>
       </div>
     </div>
 
@@ -99,16 +123,69 @@ const updateFilters = () => {
 }
 
 .tags {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: 0.5rem;
 }
 
-.tag-option {
+.tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.tags.tags-compact {
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+}
+
+.tag-pill {
+  padding: 0.5rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  text-align: center;
+  min-height: 2.5rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+}
+
+.tag-pill.compact {
+  padding: 0.5rem;
+  font-size: 1.5rem;
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+}
+
+.tag-pill:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.tag-pill.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+
+.toggle-button {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  color: #3b82f6;
+  background: transparent;
+  border: 1px solid #3b82f6;
+  border-radius: 0.25rem;
   cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-button:hover {
+  background: #eff6ff;
 }
 
 .color-option {
