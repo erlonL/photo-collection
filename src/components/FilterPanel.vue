@@ -36,6 +36,20 @@ const toggleTag = (tag: string) => {
   updateFilters()
 }
 
+const toggleColor = (color: { hex: string, label: string }) => {
+  const index = selectedColors.value.findIndex(c => c.hex === color.hex)
+  if (index > -1) {
+    selectedColors.value.splice(index, 1)
+  } else {
+    selectedColors.value.push(color)
+  }
+  updateFilters()
+}
+
+const isColorSelected = (colorHex: string) => {
+  return selectedColors.value.some(c => c.hex === colorHex)
+}
+
 const getTagEmoji = (tag: string) => {
   return tag.charAt(0)
 }
@@ -71,16 +85,19 @@ const getTagEmoji = (tag: string) => {
 
     <div class="filter-group">
       <label>Cores</label>
-      <div class="colors">
-        <label v-for="color in availableColors" :key="color.hex" class="color-option">
-          <input
-            type="checkbox"
-            :value="color"
-            v-model="selectedColors"
-            @change="updateFilters"
-          />
-          <span :style="{ color: color.hex }">{{ color.label }}</span>
-        </label>
+      <div class="color-grid">
+        <button
+          v-for="color in availableColors"
+          :key="color.hex"
+          :class="['color-button', { selected: isColorSelected(color.hex) }]"
+          @click="toggleColor(color)"
+          :style="{ '--color': color.hex }"
+          :aria-label="color.label"
+        >
+          <span class="color-swatch" :style="{ backgroundColor: color.hex }"></span>
+          <span class="color-tooltip">{{ color.label }}</span>
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </button>
       </div>
     </div>
 
@@ -126,17 +143,11 @@ const getTagEmoji = (tag: string) => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: 0.5rem;
-}
-
-.tags {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 0.5rem;
   transition: all 0.3s ease;
 }
 
 .tags.tags-compact {
-  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
 }
 
 .tag-pill {
@@ -172,7 +183,6 @@ const getTagEmoji = (tag: string) => {
   border-color: #3b82f6;
 }
 
-
 .toggle-button {
   padding: 0.25rem 0.75rem;
   font-size: 0.75rem;
@@ -188,17 +198,123 @@ const getTagEmoji = (tag: string) => {
   background: #eff6ff;
 }
 
-.color-option {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+/* Color Grid Styles */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(43px, 1fr));
+  gap: 0.75rem;
+}
+
+.color-button {
+  position: relative;
+  aspect-ratio: 1;
+  border: 3px solid transparent;
+  border-radius: 0.75rem;
+  background: white;
   cursor: pointer;
+  padding: 0.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.color-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.color-button:active {
+  transform: scale(0.95);
+}
+
+.color-button.selected {
+  border-color: var(--color);
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color), 0 8px 20px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.color-button.selected:hover {
+  transform: scale(1.1);
 }
 
 .color-swatch {
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 0.25rem;
-  border: 1px solid #e5e7eb;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  display: block;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.color-button:hover .color-swatch {
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Tooltip */
+.color-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-0.5rem);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.color-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+}
+
+.color-button:hover .color-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-0.75rem);
+}
+
+/* Checkmark */
+.checkmark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 60%;
+  height: 60%;
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  pointer-events: none;
+}
+
+.color-button.selected .checkmark {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: pop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
 }
 </style>
