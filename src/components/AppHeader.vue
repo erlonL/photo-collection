@@ -2,8 +2,8 @@
   <header class="app-header">
     <div class="container">
       <div class="logo">
-        <img src="/src/assets/port-icon-nobg.png" alt="My Photo Collection Logo" width="40" height="40" />
-        <router-link to="/">My Photo Collection</router-link>
+        <img src="/src/assets/port-icon-nobg.png" alt="semantic lens Logo" width="40" height="40" />
+        <router-link to="/">semantic lens</router-link>
       </div>
       
       <button 

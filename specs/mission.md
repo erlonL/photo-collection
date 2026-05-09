@@ -1,7 +1,7 @@
 # Mission
 
 ## Purpose
-Photo Collection exists to help photographers register, visualize, and track their photo libraries in a semantic way, so they can reliably find meaningful moments instead of browsing endless folders.
+semantic lens exists to help photographers register, visualize, and track their photo libraries in a semantic way, so they can reliably find meaningful moments instead of browsing endless folders.
 
 ## Core Problem
 Photographers struggle to retrieve photos when memory is conceptual rather than filename-based. Typical needs include:

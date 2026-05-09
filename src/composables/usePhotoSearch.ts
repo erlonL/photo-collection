@@ -3,7 +3,7 @@ import type { Photo, SearchFilters } from '../types/photo';
 
 export function usePhotoSearch() {
     const getPhotos = async (): Promise<Photo[]> => {
-        const response = await fetch('/data/photo-collection.jsonl')
+        const response = await fetch('/data/semantic-lens.jsonl')
         const text = await response.text()
         const photos = text
             .split('\n')
