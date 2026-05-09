@@ -60,8 +60,6 @@ const getTagEmoji = (tag: string) => {
 
 <template>
   <div class="filter-panel flex flex-col gap-4 p-4">
-    <h3>Filtros</h3>
-    
     <div class="filter-group">
       <div class="flex items-center justify-between mb-2">
         <label>Tags</label>
