@@ -45,8 +45,8 @@ Core project direction lives in:
 These documents define:
 
 - Semantic retrieval as the primary mission
-- Backend-heavy-early architecture while preserving the Vue frontend
-- Six micro-phases of implementation
+- Backend-heavy-early architecture with Vue 3 frontend and FastAPI backend
+- Seven micro-phases of implementation
 - Required test coverage for features, subsystems, and end-to-end flows
 
 ## 🚧 Current Status
@@ -60,10 +60,27 @@ Implemented now:
 
 Planned next:
 
-- Backend ingestion and indexing services.
-- Semantic retrieval pipeline (embeddings + hybrid ranking).
+- FastAPI backend services designed with Clean Architecture and DDD.
+- PostgreSQL-based ingestion/indexing and metadata persistence.
+- Semantic retrieval pipeline with PostgreSQL pgvector + hybrid ranking.
+- Hybrid embedding strategy: local open-source model by default, optional API-key provider.
 - Feature-complete search and filtering workflows.
+- Secure private collection sharing with single-use links and time-bounded sessions.
 - Full automated test strategy (frontend, backend, and E2E gates in CI).
+
+## 🔐 Private Collection Sharing
+
+The project is intended for local usage and/or low-cost cloud deployment with minimal setup, not broad public open deployment.
+
+Photographers must be able to share/export selected collections to clients or interested viewers through a secure unique link:
+
+- Each link is unique to one shared collection.
+- First valid access consumes the link (single-use link behavior).
+- After first access, the recipient keeps a secure session for a few hours to continue reviewing photos.
+- While session is active, recipients can download:
+  - individual photos
+  - the full collection as a ZIP package
+- After session expiration, viewing and download access must be denied.
 
 ## 🚀 Getting Started
 

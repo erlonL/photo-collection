@@ -1,82 +1,148 @@
-<svg width="100%" viewBox="0 0 680 480" role="img" xmlns="http://www.w3.org/2000/svg" style="">
-<title style="fill:rgb(0, 0, 0);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Semantic Lens logo</title>
-<desc style="fill:rgb(0, 0, 0);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">A refined logo for Semantic Lens: a polaroid-style frame containing layered camera lens rings with a magnifying glass handle, above the wordmark "semantic lens" in serif type with decorative dots</desc>
+<svg width="100%" viewBox="0 0 680 520" role="img" xmlns="http://www.w3.org/2000/svg" style="">
+<title style="fill:rgb(0, 0, 0);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">Semantic Lens logo</title>
+<desc style="fill:rgb(0, 0, 0);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto">A polaroid-style logo for Semantic Lens featuring layered camera lens rings with a magnifying glass handle, film-strip perforations, and the wordmark "semantic lens" in serif type. Works on light and dark backgrounds.</desc>
 
 <defs>
-  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </marker>
   
-<mask id="imagine-text-gaps-wtz9pq" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="680" height="480" fill="white"/><rect x="175.78334045410156" y="366" width="332.4333190917969" height="68" fill="black" rx="2"/><rect x="173.78334045410156" y="363" width="332.4333190917969" height="68" fill="black" rx="2"/><rect x="204.96665954589844" y="443" width="270.0666809082031" height="18" fill="black" rx="2"/></mask></defs>
 
-<!-- Outer polaroid body -->
-<rect x="130" y="30" width="420" height="320" rx="14" stroke-width="1" style="fill:rgb(26, 26, 24);stroke:rgb(58, 58, 54);color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Film grain texture via pattern -->
+  <pattern id="grain" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+    <circle cx="1" cy="1" r="0.4" fill="#FFFFFF" opacity="0.04"/>
+    <circle cx="3" cy="3" r="0.3" fill="#000000" opacity="0.03"/>
+  </pattern>
 
-<!-- Photo area -->
-<rect x="152" y="52" width="376" height="210" rx="8" style="fill:rgb(28, 46, 58);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- warm-to-cool gradient overlay via rect shapes -->
-<rect x="152" y="52" width="120" height="210" rx="4" fill="#C47A50" opacity="0.55" style="fill:rgb(196, 122, 80);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.55;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<rect x="272" y="52" width="120" height="210" fill="#5A8A9A" opacity="0.45" style="fill:rgb(90, 138, 154);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.45;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<rect x="392" y="52" width="136" height="210" rx="4" fill="#1A2C3A" opacity="0.6" style="fill:rgb(26, 44, 58);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- vignette overlay -->
-<rect x="152" y="52" width="376" height="210" rx="8" fill="none" stroke-width="22" opacity="0.2" style="fill:none;stroke:rgb(10, 15, 20);color:rgb(251, 251, 254);stroke-width:22px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.2;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Glow for lens -->
+  <radialGradient id="lensGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#5DCAA5" stop-opacity="0.35"/>
+    <stop offset="60%" stop-color="#378ADD" stop-opacity="0.15"/>
+    <stop offset="100%" stop-color="#7F77DD" stop-opacity="0"/>
+  </radialGradient>
 
-<!-- ── Lens rings ── centered at 380, 157 -->
-<!-- outer ring shadow -->
-<circle cx="380" cy="157" r="72" fill="#070D12" opacity="0.5" style="fill:rgb(7, 13, 18);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.5;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- ring 1 outer -->
-<circle cx="380" cy="157" r="65" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.85" style="fill:none;stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:2.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.85;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- ring 1 fill -->
-<circle cx="380" cy="157" r="62" fill="#0D1E28" opacity="0.7" style="fill:rgb(13, 30, 40);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- ring 2 -->
-<circle cx="380" cy="157" r="50" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.65" style="fill:none;stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.65;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- ring 3 fill -->
-<circle cx="380" cy="157" r="46" fill="#213444" opacity="0.75" style="fill:rgb(33, 52, 68);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.75;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- ring 3 inner -->
-<circle cx="380" cy="157" r="36" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.5" style="fill:none;stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.5;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- lens center -->
-<circle cx="380" cy="157" r="30" fill="#2E5060" opacity="0.9" style="fill:rgb(46, 80, 96);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- lens inner iris lines -->
-<line x1="380" y1="127" x2="380" y2="187" stroke="#FFFFFF" stroke-width="0.5" opacity="0.2" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.2;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<line x1="350" y1="157" x2="410" y2="157" stroke="#FFFFFF" stroke-width="0.5" opacity="0.2" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.2;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<line x1="359" y1="136" x2="401" y2="178" stroke="#FFFFFF" stroke-width="0.5" opacity="0.2" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.2;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<line x1="401" y1="136" x2="359" y2="178" stroke="#FFFFFF" stroke-width="0.5" opacity="0.2" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.2;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- lens highlight -->
-<circle cx="368" cy="145" r="9" fill="#FFFFFF" opacity="0.18" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.18;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<circle cx="372" cy="148" r="3.5" fill="#FFFFFF" opacity="0.3" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.3;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Iris shimmer gradient -->
+  <linearGradient id="irisShimmer" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#5DCAA5" stop-opacity="0.6"/>
+    <stop offset="50%" stop-color="#378ADD" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#7F77DD" stop-opacity="0.7"/>
+  </linearGradient>
 
-<!-- ── Search handle ── -->
-<line x1="418" y1="195" x2="456" y2="238" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity="0.9" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:9px;stroke-linecap:round;stroke-linejoin:miter;opacity:0.9;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<line x1="418" y1="195" x2="456" y2="238" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.45" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(251, 251, 254);stroke-width:3px;stroke-linecap:round;stroke-linejoin:miter;opacity:0.45;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Photo warm-cool gradient -->
+  <linearGradient id="photoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#C47A50" stop-opacity="0.55"/>
+    <stop offset="45%" stop-color="#5A8A9A" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#1A2C3A" stop-opacity="0.65"/>
+  </linearGradient>
 
-<!-- ── Film-strip perforation dots on white strip ── -->
-<!-- White bottom strip -->
-<rect x="130" y="262" width="420" height="88" rx="0" style="fill:rgb(17, 17, 16);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<rect x="130" y="330" width="420" height="20" rx="0" style="fill:rgb(13, 13, 12);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- bottom rounded corners restoration -->
-<rect x="130" y="336" width="14" height="14" style="fill:rgb(17, 17, 16);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<rect x="536" y="336" width="14" height="14" style="fill:rgb(17, 17, 16);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- strip separator line -->
-<line x1="152" y1="262" x2="528" y2="262" stroke="#DEDAD2" stroke-width="0.5" opacity="0.6" style="fill:rgb(0, 0, 0);stroke:rgb(222, 218, 210);color:rgb(251, 251, 254);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<!-- perf dots -->
-<circle cx="178" cy="300" r="5" style="fill:rgb(74, 74, 68);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<circle cx="502" cy="300" r="5" style="fill:rgb(74, 74, 68);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Clip for photo area -->
+  <clipPath id="photoClip">
+    <rect x="150" y="50" width="380" height="218" rx="8"/>
+  </clipPath>
+<mask id="imagine-text-gaps-kvwj4j" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="680" height="520" fill="white"/><rect x="169.60000610351562" y="376" width="344.79998779296875" height="70" fill="black" rx="2"/><rect x="167.60000610351562" y="373" width="344.79998779296875" height="70" fill="black" rx="2"/><rect x="197.71665954589844" y="456" width="284.5666809082031" height="18" fill="black" rx="2"/></mask></defs>
 
-<!-- ── Wordmark ── -->
-<!-- shadow -->
-<text x="342" y="418" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="44" font-weight="700" letter-spacing="4" opacity="0.4" style="fill:rgb(138, 132, 120);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.4;font-family:Georgia, &quot;Palatino Linotype&quot;, serif;font-size:44px;font-weight:700;text-anchor:middle;dominant-baseline:auto">semantic lens</text>
-<!-- main -->
-<text x="340" y="415" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="44" font-weight="700" letter-spacing="4" style="fill:rgb(232, 226, 216);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:Georgia, &quot;Palatino Linotype&quot;, serif;font-size:44px;font-weight:700;text-anchor:middle;dominant-baseline:auto">semantic lens</text>
+<!-- === POLAROID BODY === -->
+<rect x="120" y="28" width="440" height="340" rx="14" stroke-width="1.5" style="fill:rgb(245, 240, 232);stroke:rgb(200, 191, 168);color:rgb(0, 0, 0);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
 
-<!-- Decorative underline with gaps around each word via two lines -->
-<line x1="100" y1="430" x2="226" y2="430" stroke-width="1" stroke-linecap="round" mask="url(#imagine-text-gaps-wtz9pq)" style="fill:rgb(0, 0, 0);stroke:rgb(90, 84, 80);color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:round;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<line x1="454" y1="430" x2="580" y2="430" stroke-width="1" stroke-linecap="round" mask="url(#imagine-text-gaps-wtz9pq)" style="fill:rgb(0, 0, 0);stroke:rgb(90, 84, 80);color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:round;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<!-- === PHOTO AREA BASE === -->
+<rect x="150" y="50" width="380" height="218" rx="8" style="fill:rgb(212, 197, 176);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
 
-<!-- Flanking dots -->
-<circle cx="84" cy="415" r="4" opacity="0.8" style="fill:rgb(106, 100, 96);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.8;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
-<circle cx="596" cy="415" r="4" opacity="0.8" style="fill:rgb(106, 100, 96);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.8;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<!-- Color grading overlay -->
+<rect x="150" y="50" width="380" height="218" rx="8" fill="url(#photoGrad)" style="stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
 
-<!-- Tagline -->
-<text x="340" y="455" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="13" font-weight="400" letter-spacing="3" style="fill:rgb(138, 132, 120);stroke:none;color:rgb(251, 251, 254);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:Georgia, &quot;Palatino Linotype&quot;, serif;font-size:13px;font-weight:400;text-anchor:middle;dominant-baseline:auto">find by meaning · not by name</text>
+<!-- Film grain overlay -->
+<rect x="150" y="50" width="380" height="218" rx="8" fill="url(#grain)" opacity="0.8" style="stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.8;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Vignette -->
+<rect x="150" y="50" width="380" height="218" rx="8" fill="none" stroke="#060A0E" stroke-width="28" opacity="0.22" style="fill:none;stroke:rgb(6, 10, 14);color:rgb(0, 0, 0);stroke-width:28px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.22;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- === LENS GLOW HALO (background) === -->
+<circle cx="340" cy="159" r="90" fill="url(#lensGlow)" opacity="0.9" style="stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- === LENS RINGS === -->
+<!-- Outer shadow -->
+<circle cx="340" cy="159" r="75" fill="#050C12" opacity="0.55" style="fill:rgb(5, 12, 18);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.55;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Ring 1 outer — teal accent -->
+<circle cx="340" cy="159" r="70" fill="none" stroke="url(#irisShimmer)" stroke-width="2.5" opacity="0.9" style="fill:none;color:rgb(0, 0, 0);stroke-width:2.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<!-- Ring 1 chrome -->
+<circle cx="340" cy="159" r="68" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.6" style="fill:none;stroke:rgb(255, 255, 255);color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Ring 1 fill -->
+<circle cx="340" cy="159" r="65" fill="#0D1E28" opacity="0.72" style="fill:rgb(13, 30, 40);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.72;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Ring 2 outer — purple accent -->
+<circle cx="340" cy="159" r="54" fill="none" stroke="#7F77DD" stroke-width="1.8" opacity="0.7" style="fill:none;stroke:rgb(127, 119, 221);color:rgb(0, 0, 0);stroke-width:1.8px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<!-- Ring 2 chrome -->
+<circle cx="340" cy="159" r="52" fill="none" stroke="#FFFFFF" stroke-width="0.8" opacity="0.5" style="fill:none;stroke:rgb(255, 255, 255);color:rgb(0, 0, 0);stroke-width:0.8px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.5;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Ring 2 fill -->
+<circle cx="340" cy="159" r="49" fill="#152433" opacity="0.8" style="fill:rgb(21, 36, 51);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.8;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Ring 3 inner chrome -->
+<circle cx="340" cy="159" r="40" fill="none" stroke="#5DCAA5" stroke-width="1.5" opacity="0.65" style="fill:none;stroke:rgb(93, 202, 165);color:rgb(0, 0, 0);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.65;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<circle cx="340" cy="159" r="38" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.4" style="fill:none;stroke:rgb(255, 255, 255);color:rgb(0, 0, 0);stroke-width:0.6px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.4;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Lens center fill -->
+<circle cx="340" cy="159" r="32" fill="#1D3D52" opacity="0.95" style="fill:rgb(29, 61, 82);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.95;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Iris aperture lines (5-blade) -->
+<line x1="340" y1="127" x2="340" y2="191" stroke="#FFFFFF" stroke-width="0.7" opacity="0.22" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(0, 0, 0);stroke-width:0.7px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.22;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="308" y1="159" x2="372" y2="159" stroke="#FFFFFF" stroke-width="0.7" opacity="0.22" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(0, 0, 0);stroke-width:0.7px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.22;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="317" y1="136" x2="363" y2="182" stroke="#FFFFFF" stroke-width="0.7" opacity="0.22" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(0, 0, 0);stroke-width:0.7px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.22;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="363" y1="136" x2="317" y2="182" stroke="#FFFFFF" stroke-width="0.7" opacity="0.22" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(0, 0, 0);stroke-width:0.7px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.22;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="308" y1="145" x2="372" y2="173" stroke="#FFFFFF" stroke-width="0.5" opacity="0.14" style="fill:rgb(0, 0, 0);stroke:rgb(255, 255, 255);color:rgb(0, 0, 0);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.14;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Lens center shimmer dot -->
+<circle cx="340" cy="159" r="9" fill="url(#irisShimmer)" opacity="0.55" style="stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.55;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<circle cx="340" cy="159" r="4" fill="#FFFFFF" opacity="0.25" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.25;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Lens highlight (top-left) -->
+<ellipse cx="325" cy="144" rx="10" ry="7" fill="#FFFFFF" opacity="0.16" transform="rotate(-30 325 144)" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.16;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<circle cx="328" cy="147" r="3.5" fill="#FFFFFF" opacity="0.28" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.28;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- === MAGNIFYING GLASS HANDLE === -->
+<!-- thick stroke (outer) -->
+<line x1="382" y1="197" x2="422" y2="242" stroke-width="11" stroke-linecap="round" style="fill:rgb(0, 0, 0);stroke:rgb(44, 31, 14);color:rgb(0, 0, 0);stroke-width:11px;stroke-linecap:round;stroke-linejoin:miter;opacity:0.85;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<!-- thin highlight -->
+<line x1="382" y1="197" x2="422" y2="242" stroke-width="4" stroke-linecap="round" style="fill:rgb(0, 0, 0);stroke:rgb(138, 122, 96);color:rgb(0, 0, 0);stroke-width:4px;stroke-linecap:round;stroke-linejoin:miter;opacity:0.4;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- === BOTTOM STRIP (polaroid white section) === -->
+<rect x="120" y="268" width="440" height="100" style="fill:rgb(237, 230, 216);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<rect x="120" y="340" width="440" height="28" style="fill:rgb(216, 208, 192);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- corner fixes for rounded polaroid -->
+<rect x="120" y="350" width="16" height="18" style="fill:rgb(237, 230, 216);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<rect x="544" y="350" width="16" height="18" style="fill:rgb(237, 230, 216);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- separator line -->
+<line x1="150" y1="268" x2="530" y2="268" stroke-width="0.5" opacity="0.55" style="fill:rgb(0, 0, 0);stroke:rgb(160, 144, 128);color:rgb(0, 0, 0);stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.55;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Perforation dots -->
+<circle cx="160" cy="308" r="5.5" style="fill:rgb(160, 144, 128);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<circle cx="520" cy="308" r="5.5" style="fill:rgb(160, 144, 128);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<!-- secondary perf marks on dark strip -->
+<rect x="155" y="344" width="10" height="6" rx="2" opacity="0.6" style="fill:rgb(160, 144, 128);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<rect x="175" y="344" width="10" height="6" rx="2" opacity="0.6" style="fill:rgb(160, 144, 128);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<rect x="195" y="344" width="10" height="6" rx="2" opacity="0.6" style="fill:rgb(160, 144, 128);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<rect x="495" y="344" width="10" height="6" rx="2" opacity="0.6" style="fill:rgb(160, 144, 128);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<rect x="515" y="344" width="10" height="6" rx="2" opacity="0.6" style="fill:rgb(160, 144, 128);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.6;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- === WORDMARK === -->
+<!-- Shadow -->
+<text x="342" y="430" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="46" font-weight="700" letter-spacing="4" style="fill:rgb(138, 122, 96);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.3;font-family:Georgia, &quot;Palatino Linotype&quot;, serif;font-size:46px;font-weight:700;text-anchor:middle;dominant-baseline:auto">semantic lens</text>
+<!-- Main -->
+<text x="340" y="427" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="46" font-weight="700" letter-spacing="4" style="fill:rgb(44, 31, 14);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:Georgia, &quot;Palatino Linotype&quot;, serif;font-size:46px;font-weight:700;text-anchor:middle;dominant-baseline:auto">semantic lens</text>
+
+<!-- Decorative flanking lines -->
+<line x1="82" y1="442" x2="198" y2="442" stroke-width="0.8" stroke-linecap="round" opacity="0.7" mask="url(#imagine-text-gaps-kvwj4j)" style="fill:rgb(0, 0, 0);stroke:rgb(160, 144, 128);color:rgb(0, 0, 0);stroke-width:0.8px;stroke-linecap:round;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<line x1="482" y1="442" x2="598" y2="442" stroke-width="0.8" stroke-linecap="round" opacity="0.7" mask="url(#imagine-text-gaps-kvwj4j)" style="fill:rgb(0, 0, 0);stroke:rgb(160, 144, 128);color:rgb(0, 0, 0);stroke-width:0.8px;stroke-linecap:round;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- Flanking accent dots -->
+<circle cx="68" cy="427" r="4.5" opacity="0.85" style="fill:rgb(138, 122, 96);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.85;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<circle cx="612" cy="427" r="4.5" opacity="0.85" style="fill:rgb(138, 122, 96);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.85;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<!-- inner smaller dots -->
+<circle cx="80" cy="435" r="2.5" opacity="0.5" style="fill:rgb(138, 122, 96);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.5;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+<circle cx="600" cy="435" r="2.5" opacity="0.5" style="fill:rgb(138, 122, 96);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.5;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+<!-- === TAGLINE === -->
+<text x="340" y="468" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="13" font-weight="400" letter-spacing="3.5" style="fill:rgb(138, 122, 96);stroke:none;color:rgb(0, 0, 0);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:Georgia, &quot;Palatino Linotype&quot;, serif;font-size:13px;font-weight:400;text-anchor:middle;dominant-baseline:auto">find by meaning · not by name</text>
 
 </svg>
