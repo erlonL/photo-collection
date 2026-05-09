@@ -1,6 +1,6 @@
 # Roadmap
 
-Implementation is split into six small phases. Each phase must satisfy objective, deliverables, and test-backed exit criteria before advancing.
+Implementation is split into seven small phases. Each phase must satisfy objective, deliverables, and test-backed exit criteria before advancing.
 
 ## Phase 1: Problem Framing and Baselines
 Objective:
@@ -31,20 +31,37 @@ Objective:
 - Implement repeatable registration/indexing pipeline.
 
 Deliverables:
-- Backend ingestion endpoints/jobs for metadata intake.
-- Initial indexing pipeline for metadata and semantic fields.
+- FastAPI ingestion endpoints/jobs for metadata intake.
+- Initial indexing pipeline for metadata and semantic fields in PostgreSQL.
+- Clean Architecture + DDD baseline structure for backend modules.
 
 Test and Exit Criteria:
 - Backend unit tests for ingestion and indexing logic.
 - API integration tests for success/failure ingestion scenarios.
 - E2E path covering photo registration to indexed availability.
 
-## Phase 4: Search and Filter MVP
+## Phase 4: Private Sharing and Export MVP
+Objective:
+- Enable private client delivery of selected collections through secure, unique links.
+
+Deliverables:
+- Photographer flow to generate a unique share link for a specific collection.
+- Single-use link consumption model that starts a recipient session valid for a configured few hours.
+- Recipient viewing flow for shared collection.
+- Secure download endpoints for both single-photo downloads and full-collection ZIP downloads during active session.
+
+Test and Exit Criteria:
+- Unit tests for token/session lifecycle (`unused`, `consumed`, `expired`, `revoked`) and session TTL enforcement.
+- API integration tests proving first access consumes link and subsequent reuse is denied.
+- API integration tests proving single-photo and ZIP downloads are allowed only during active session.
+- E2E tests for generate link -> open once -> review photos -> download individual photo + ZIP -> deny after expiry.
+
+## Phase 5: Search and Filter MVP
 Objective:
 - Ship first reliable search interface over indexed photos.
 
 Deliverables:
-- Query API supporting metadata filters (date/person/object/place).
+- Query API supporting metadata filters (date/person/object/place) and pgvector-backed retrieval.
 - Frontend search UI integration for query, filter, and result views.
 
 Test and Exit Criteria:
@@ -52,20 +69,21 @@ Test and Exit Criteria:
 - Backend integration tests for query/filter correctness.
 - E2E tests for register -> search/filter -> view results.
 
-## Phase 5: Semantic Ranking Upgrade
+## Phase 6: Semantic Ranking Upgrade
 Objective:
 - Improve relevance for natural-language and concept-based queries.
 
 Deliverables:
-- Embedding-based retrieval and ranking blend with metadata constraints.
+- Embedding-based retrieval and ranking blend with metadata constraints using PostgreSQL pgvector.
+- Hybrid embedding provider support: local model by default, optional API-key provider.
 - Relevance tuning loop using representative query sets.
 
 Test and Exit Criteria:
 - Unit/integration tests for ranking pipeline behavior.
-- Retrieval metric checks proving improvement vs Phase 4 baseline.
+- Retrieval metric checks proving improvement vs Phase 5 baseline.
 - Regression E2E suite remains fully green.
 
-## Phase 6: Visual Experience and Hardening
+## Phase 7: Visual Experience and Hardening
 Objective:
 - Deliver nostalgic/cool exploration UX with strong reliability.
 

@@ -2,6 +2,7 @@
 
 ## Direction
 Adopt a backend-heavy-early architecture while preserving the existing Vue 3 + Vite + TypeScript frontend as the primary user interface.
+Backend implementation is Python-first using FastAPI with Clean Architecture and Domain-Driven Design (DDD).
 
 ## Frontend Baseline
 - Framework: Vue 3
@@ -10,15 +11,30 @@ Adopt a backend-heavy-early architecture while preserving the existing Vue 3 + V
 - Routing/UI structure: current component + router architecture in `src/`
 
 ## Backend and Retrieval Platform
-- API layer: TypeScript service exposing ingestion, indexing, and search endpoints.
+- API layer: FastAPI service exposing ingestion, indexing, search, sharing, and download endpoints.
+- Architecture requirement: Clean Architecture + DDD with explicit domain, application, infrastructure, and interface layers.
 - Metadata store: Structured records for photo identity, capture context, and derived annotations.
-- Semantic search layer: Embedding generation + vector similarity retrieval, combined with metadata filters.
+- Database platform: PostgreSQL as canonical store for metadata, access/session state, and retrieval data.
+- Semantic search layer: PostgreSQL `pgvector` vector similarity retrieval combined with metadata filters.
+- Vector index profile: `pgvector` HNSW as default ANN indexing strategy.
 - Retrieval composition: Hybrid ranking strategy (metadata constraints + semantic relevance).
+- Private sharing layer: Unique share-token issuance per collection, single-use token consumption, and time-bounded recipient sessions.
+- Secure delivery layer: Authorized endpoints for individual photo download and full-collection ZIP download within active share session.
+
+## Embedding Strategy
+- Default mode: local open-source embedding model execution for zero recurring API cost.
+- Optional mode: API-key provider support for users that prefer managed embeddings or cannot run local models.
+- Runtime selection: provider mode must be configurable (`local` or `api`) without changing application business logic.
+
+## Deployment Profile
+- Primary target: run locally for photographer-managed usage.
+- Secondary target: low-cost cloud deployment with minimal setup.
+- Exposure model: private sharing for selected recipients via unique secure links, not open public multi-tenant distribution.
 
 ## Testing Standard (Required)
-Use a unified TypeScript testing stack:
+Use a unified stack by layer:
 - Frontend unit/component tests: Vitest (+ Vue Test Utils).
-- Backend unit/integration/API tests: Vitest.
+- Backend unit/integration/API tests: Pytest (+ FastAPI testing tools).
 - End-to-end application tests: Playwright.
 
 Coverage policy:
@@ -27,6 +43,7 @@ Coverage policy:
   - Frontend: UI components, search interactions, and result rendering.
   - Backend: ingestion, indexing, and query APIs.
 - Critical full-flow journeys (search/filter -> result viewing) must have E2E coverage.
+- Shared delivery journeys (link issue -> first access -> session-bound viewing -> individual/ZIP download) must have E2E coverage.
 
 ## Delivery Guardrails
 - CI must run and pass required test suites before merge.
