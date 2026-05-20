@@ -31,11 +31,15 @@ Objective:
 - Implement repeatable registration/indexing pipeline.
 
 Deliverables:
+- Local drop-folder ingestion path for photographer-managed registration before the broader API-first backend is complete.
+- Python CLI workflow for `run`, `review`, `publish`, and `retry` over raw source photos.
+- OpenAI Batch-powered semantic description enrichment with structured Portuguese outputs and staged review before publish.
 - FastAPI ingestion endpoints/jobs for metadata intake.
 - Initial indexing pipeline for metadata and semantic fields in PostgreSQL.
 - Clean Architecture + DDD baseline structure for backend modules.
 
 Test and Exit Criteria:
+- Backend and local-ingestion tests cover source discovery, unchanged-photo skipping, staged review/publish behavior, and failure handling for malformed or failed enrichment outputs.
 - Backend unit tests for ingestion and indexing logic.
 - API integration tests for success/failure ingestion scenarios.
 - E2E path covering photo registration to indexed availability.

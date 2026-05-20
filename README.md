@@ -56,10 +56,14 @@ Implemented now:
 - Vue 3 + Vite frontend scaffold is running.
 - Basic routing, views, and reusable UI components exist in `src/`.
 - Sample photo assets and JSONL datasets are available for experimentation.
+- Registration research exists in `register-photos.ipynb`, including EXIF/color extraction, but semantic description entry is still manual.
 - Constitution docs are defined in `specs/` (`mission`, `tech-stack`, `roadmap`).
 
 Planned next:
 
+- Local Python CLI ingestion flow for a raw drop folder, with review/publish steps before dataset regeneration.
+- OpenAI Batch-based semantic description generation for dropped photos using structured Portuguese outputs.
+- Regeneration of published JSONL metadata plus served photo/thumb assets from approved staged records.
 - FastAPI backend services designed with Clean Architecture and DDD.
 - PostgreSQL-based ingestion/indexing and metadata persistence.
 - Semantic retrieval pipeline with PostgreSQL pgvector + hybrid ranking.
@@ -118,6 +122,8 @@ pnpm preview
 - Primary dataset example: `data/semantic-lens.jsonl`
 - Backup dataset: `data/semantic-lens-backup.jsonl`
 - Additional shape example: `photo-db-example.json`
+- Current frontend contract remains the published JSONL dataset, even as richer staged ingestion metadata is planned.
+- Planned ingestion flow publishes derived assets into `public/photos/` and `public/photos/thumbs/` from a separate raw inbox.
 
 ## 🗣️ Stakeholder Inputs (Captured)
 
