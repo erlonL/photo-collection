@@ -6,6 +6,18 @@
 
 semantic lens is a research-oriented application to help photographers register, visualize, and search their photo archives semantically.
 
+## Interactive showcase
+
+Explore the public demo at **https://erlonl.github.io/photo-collection/**.
+
+The showcase is self-contained and runs entirely in the browser. It includes:
+
+- bilingual, memory-led semantic search over the repository's real sample photographs
+- theme, palette, and date filters
+- tactile 3D photo details with contextual notes
+- a local memory-set and clearly labeled private-sharing simulation
+- an optional anchored feature tour, plus “/” to focus search and “R” to surface a prompt
+
 Instead of relying only on filenames and folders, the project focuses on finding photos by meaning and memory signals such as people, places, objects, dates, and themes.
 
 ## 🎯 Why This Project Exists
