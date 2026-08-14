@@ -9,6 +9,11 @@ export interface Photo {
   camera: string
   note: string
   searchTerms: string[]
+  localized?: Partial<Record<'en' | 'pt-BR', {
+    description: string
+    location: string
+    note: string
+  }>>
   filters?: {
     tags?: string[]
     colors?: Array<{

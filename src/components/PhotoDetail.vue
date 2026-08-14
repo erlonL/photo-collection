@@ -2,13 +2,16 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Photo } from '../types/photo'
 import PolaroidPhoto3D from './PolaroidPhoto3D.vue'
+import { useLocale } from '../composables/useLocale'
+
+const { locale, t } = useLocale()
 
 const props = defineProps<{ photo: Photo; selected: boolean }>()
 const emit = defineEmits<{ close: []; toggle: [photo: Photo] }>()
 
 const closeButton = ref<HTMLButtonElement | null>(null)
 const stillView = ref(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-const formattedDate = computed(() => new Intl.DateTimeFormat('en', {
+const formattedDate = computed(() => new Intl.DateTimeFormat(locale.value === 'pt-BR' ? 'pt-BR' : 'en-US', {
   dateStyle: 'long', timeStyle: 'short'
 }).format(props.photo.dateTaken))
 
@@ -37,10 +40,10 @@ watch(() => props.photo.id, () => { stillView.value = window.matchMedia('(prefer
       <section class="photo-detail" role="dialog" aria-modal="true" :aria-labelledby="`photo-title-${photo.id}`">
         <header class="detail-header">
           <div>
-            <p class="eyebrow">Memory {{ photo.id.padStart(2, '0') }}</p>
+            <p class="eyebrow">{{ t('detail.memory') }} {{ photo.id.padStart(2, '0') }}</p>
             <p class="detail-file">{{ photo.fileName }}</p>
           </div>
-          <button ref="closeButton" class="icon-button" type="button" aria-label="Close photo detail" @click="$emit('close')">×</button>
+          <button ref="closeButton" class="icon-button" type="button" :aria-label="t('detail.close')" @click="$emit('close')">×</button>
         </header>
 
         <div class="detail-layout">
@@ -57,9 +60,9 @@ watch(() => props.photo.id, () => { stillView.value = window.matchMedia('(prefer
               :cache-busting="false"
             />
             <button class="view-toggle" type="button" @click="stillView = !stillView">
-              {{ stillView ? 'Try tactile 3D view' : 'Use still view' }}
+              {{ stillView ? t('detail.tactile') : t('detail.still') }}
             </button>
-            <p v-if="!stillView" class="drag-hint"><span aria-hidden="true">↔</span> Drag to turn the print over</p>
+            <p v-if="!stillView" class="drag-hint"><span aria-hidden="true">↔</span> {{ t('detail.drag') }}</p>
           </div>
 
           <div class="detail-copy">
@@ -68,24 +71,24 @@ watch(() => props.photo.id, () => { stillView.value = window.matchMedia('(prefer
             <blockquote>“{{ photo.note }}”</blockquote>
 
             <dl class="metadata-list">
-              <div><dt>Captured</dt><dd>{{ formattedDate }}</dd></div>
-              <div><dt>Camera</dt><dd>{{ photo.camera }}</dd></div>
-              <div><dt>Indexed as</dt><dd>{{ photo.filters?.tags?.join(' · ') }}</dd></div>
+              <div><dt>{{ t('detail.captured') }}</dt><dd>{{ formattedDate }}</dd></div>
+              <div><dt>{{ t('detail.camera') }}</dt><dd>{{ photo.camera }}</dd></div>
+              <div><dt>{{ t('detail.indexed') }}</dt><dd>{{ photo.filters?.tags?.map((tag) => t(`tag.${tag}`)).join(' · ') }}</dd></div>
             </dl>
 
-            <div class="detail-palette" aria-label="Dominant colors">
+            <div class="detail-palette" :aria-label="t('detail.colors')">
               <span
                 v-for="color in photo.filters?.colors"
                 :key="color.hex"
                 :style="{ backgroundColor: color.hex }"
-                :title="color.label"
+                :title="t(`color.${color.family}`)"
               ></span>
             </div>
 
             <button class="primary-button wide" type="button" @click="$emit('toggle', photo)">
-              {{ selected ? '✓ Added to memory set' : '+ Add to memory set' }}
+              {{ selected ? t('detail.added') : t('detail.add') }}
             </button>
-            <p class="demo-disclosure">Selections stay in this browser session. Nothing is uploaded.</p>
+            <p class="demo-disclosure">{{ t('detail.disclosure') }}</p>
           </div>
         </div>
       </section>

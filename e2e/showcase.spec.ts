@@ -26,7 +26,7 @@ test('visitor can understand, search, inspect, and curate', async ({ page }) => 
 
   await search.fill('pôr do sol')
   await expect(page.getByText(/memories found/)).toBeVisible()
-  await expect(page.locator('.photo-card')).toHaveCount(3)
+  await expect(page.locator('.photo-card')).toHaveCount(4)
 
   await page.keyboard.press('Escape')
   await page.locator('.photo-card').first().getByRole('button', { name: /Add .* to selection/ }).click()
@@ -59,6 +59,39 @@ test('guided tour is anchored, reversible, and remembers completion', async ({ p
   await expect.poll(() => page.evaluate(() => localStorage.getItem('semantic-lens-tour-seen'))).toBe('completed')
 })
 
+
+test('language follows preference and remembers an explicit choice', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('semantic-lens-locale', 'pt-BR'))
+  await page.reload()
+
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
+  await expect(page.getByRole('heading', { name: /Encontre a foto que você lembra/i })).toBeVisible()
+  await expect(page).toHaveTitle(/encontre a foto que você lembra/i)
+
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('heading', { name: /Find the photo you remember/i })).toBeVisible()
+
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('heading', { name: /Find the photo you remember/i })).toBeVisible()
+})
+
+test('select mode supports single-click curation and double-click inspection', async ({ page }) => {
+  await page.goto('#/search')
+  const mode = page.getByRole('button', { name: /Select mode/ })
+  await mode.click()
+  await expect(mode).toHaveAttribute('aria-pressed', 'true')
+
+  const firstCard = page.locator('.photo-card').first()
+  await firstCard.locator('.photo-open').click()
+  await expect(page.locator('#selection-tray')).toContainText('1 photo')
+
+  await firstCard.locator('.photo-open').dblclick()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.locator('#selection-tray')).toContainText('1 photo')
+  await page.getByRole('button', { name: 'Close photo detail' }).click()
+})
 test('keyboard and mobile-friendly controls remain discoverable', async ({ page, isMobile }) => {
   await page.goto('#/search')
   await expect(page.getByLabel('Search this archive')).toBeVisible()

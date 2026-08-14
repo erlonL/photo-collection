@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { useLocale } from '../composables/useLocale'
+
+const { t } = useLocale()
 
 const props = defineProps<{ active: boolean }>()
 const emit = defineEmits<{ close: [] }>()
@@ -12,28 +15,28 @@ const rect = ref<DOMRect | null>(null)
 const steps = [
   {
     selector: '#semantic-search',
-    title: 'Search the way memory works',
-    copy: 'Describe a feeling, place, object, or moment. Try “quiet street at blue hour” or even “pôr do sol.”'
+    title: 'tour.1.title',
+    copy: 'tour.1.copy'
   },
   {
     selector: '#memory-prompts',
-    title: 'Start with a half-remembered clue',
-    copy: 'These prompts are real searches, not canned screenshots. Choose one and watch the archive respond.'
+    title: 'tour.2.title',
+    copy: 'tour.2.copy'
   },
   {
     selector: '#filter-control',
-    title: 'Layer in visual signals',
-    copy: 'Color, theme, and date can narrow a fuzzy recollection without requiring a filename.'
+    title: 'tour.3.title',
+    copy: 'tour.3.copy'
   },
   {
     selector: '#photo-grid',
-    title: 'Open a memory, not a file',
-    copy: 'Each result carries its context. Open a photo, then drag the tactile print to discover the note on its back.'
+    title: 'tour.4.title',
+    copy: 'tour.4.copy'
   },
   {
     selector: '#selection-tray',
-    title: 'Curate a private memory set',
-    copy: 'Add a few photographs and preview the future secure-sharing flow. In this demo, every selection stays local.'
+    title: 'tour.5.title',
+    copy: 'tour.5.copy'
   }
 ]
 
@@ -102,18 +105,18 @@ onBeforeUnmount(() => {
         aria-hidden="true"
       ></div>
       <section class="tour-card" role="dialog" aria-modal="false" :aria-labelledby="`tour-title-${index}`">
-        <div class="tour-progress" aria-label="Tour progress">
+        <div class="tour-progress" :aria-label="t('tour.progress')">
           <span v-for="(_, itemIndex) in steps" :key="itemIndex" :class="{ active: itemIndex <= index }"></span>
         </div>
-        <button class="tour-close" type="button" aria-label="Exit feature tour" @click="close(false)">×</button>
-        <p class="eyebrow">Feature {{ index + 1 }} of {{ steps.length }}</p>
-        <h2 :id="`tour-title-${index}`">{{ step.title }}</h2>
-        <p>{{ step.copy }}</p>
+        <button class="tour-close" type="button" :aria-label="t('tour.exit')" @click="close(false)">×</button>
+        <p class="eyebrow">{{ t('tour.feature') }} {{ index + 1 }} {{ t('tour.of') }} {{ steps.length }}</p>
+        <h2 :id="`tour-title-${index}`">{{ t(step.title) }}</h2>
+        <p>{{ t(step.copy) }}</p>
         <div class="tour-actions">
-          <button class="text-button" type="button" @click="close(false)">Skip</button>
+          <button class="text-button" type="button" @click="close(false)">{{ t('tour.skip') }}</button>
           <span>
-            <button v-if="index > 0" class="secondary-button" type="button" @click="back">Back</button>
-            <button class="primary-button" type="button" @click="next">{{ isLast ? 'Finish' : 'Next' }}</button>
+            <button v-if="index > 0" class="secondary-button" type="button" @click="back">{{ t('tour.back') }}</button>
+            <button class="primary-button" type="button" @click="next">{{ isLast ? t('tour.finish') : t('tour.next') }}</button>
           </span>
         </div>
       </section>

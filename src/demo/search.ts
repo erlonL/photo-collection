@@ -40,7 +40,8 @@ export function matchesQuery(photo: Photo, query: string) {
     photo.location,
     photo.note,
     ...photo.searchTerms,
-    ...(photo.filters?.tags ?? [])
+    ...(photo.filters?.tags ?? []),
+    ...Object.values(photo.localized ?? {}).flatMap((copy) => copy ? [copy.description, copy.location, copy.note] : [])
   ].join(' '))
   return getSearchTerms(query).some((term) => haystack.includes(term))
 }

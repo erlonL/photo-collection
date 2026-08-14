@@ -5,27 +5,31 @@ import PhotoGrid from '../components/PhotoGrid.vue'
 import ShareDialog from '../components/ShareDialog.vue'
 import { demoColors, demoTags } from '../demo/photos'
 import { usePhotoSearch } from '../composables/usePhotoSearch'
+import { localizePhoto, useLocale } from '../composables/useLocale'
 import type { Photo } from '../types/photo'
 
 const PhotoDetail = defineAsyncComponent(() => import('../components/PhotoDetail.vue'))
 
 const { loading, error, searchQuery, filters, filteredPhotos, updateFilters, clearFilters } = usePhotoSearch()
+const { locale, t } = useLocale()
 
 const searchInput = ref<HTMLInputElement | null>(null)
 const filterOpen = ref(false)
 const activePhoto = ref<Photo | null>(null)
 const selectedIds = ref<string[]>([])
 const shareOpen = ref(false)
+const selectionMode = ref(false)
 const promptIndex = ref(0)
 
-const prompts = [
-  'pink clouds over the city',
-  'quiet street at blue hour',
-  'warm light and architecture',
-  'pôr do sol no bairro'
-]
+const prompts = computed(() => [
+  t('search.prompt.1'),
+  t('search.prompt.2'),
+  t('search.prompt.3'),
+  t('search.prompt.4')
+])
 
 const selectedPhotos = computed(() => selectedIds.value.length)
+const displayedPhotos = computed(() => filteredPhotos.value.map((photo) => localizePhoto(photo, locale.value)))
 const activeFilterCount = computed(() =>
   (filters.value.tags?.length ?? 0) + (filters.value.colors?.length ?? 0) + (filters.value.day ? 1 : 0)
 )
@@ -36,8 +40,8 @@ const runPrompt = (prompt: string) => {
 }
 
 const surpriseMe = () => {
-  promptIndex.value = (promptIndex.value + 1) % prompts.length
-  runPrompt(prompts[promptIndex.value]!)
+  promptIndex.value = (promptIndex.value + 1) % prompts.value.length
+  runPrompt(prompts.value[promptIndex.value]!)
 }
 
 const toggleSelected = (photo: Photo) => {
@@ -69,19 +73,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <div class="archive-view">
     <section class="archive-intro site-shell">
       <div>
-        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Interactive local archive</p>
-        <h1>What do you remember?</h1>
-        <p>Search by meaning, then follow color, place, and time back to the frame.</p>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> {{ t('search.eyebrow') }}</p>
+        <h1>{{ t('search.title') }}</h1>
+        <p>{{ t('search.deck') }}</p>
       </div>
-      <button class="surprise-button" type="button" title="Keyboard shortcut: R" @click="surpriseMe">
-        <span aria-hidden="true">↻</span> Surprise me
+      <button class="surprise-button" type="button" :title="t('search.shortcutR')" @click="surpriseMe">
+        <span aria-hidden="true">↻</span> {{ t('search.surprise') }}
       </button>
     </section>
 
     <section class="search-workspace site-shell">
       <div class="search-zone">
         <form id="semantic-search" class="semantic-search" role="search" @submit.prevent>
-          <label for="archive-query">Search this archive</label>
+          <label for="archive-query">{{ t('search.label') }}</label>
           <div class="search-input-wrap">
             <span class="search-icon" aria-hidden="true">⌕</span>
             <input
@@ -90,14 +94,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               v-model="searchQuery"
               type="search"
               autocomplete="off"
-              placeholder="a colorful sky behind the wall…"
+              :placeholder="t('search.placeholder')"
             />
-            <kbd title="Keyboard shortcut">/</kbd>
+            <kbd :title="t('search.shortcut')">/</kbd>
           </div>
         </form>
 
         <div id="memory-prompts" class="memory-prompts">
-          <span>Try a memory</span>
+          <span>{{ t('search.try') }}</span>
           <button v-for="prompt in prompts.slice(0, 3)" :key="prompt" type="button" @click="runPrompt(prompt)">{{ prompt }}</button>
         </div>
       </div>
@@ -112,12 +116,20 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             aria-controls="archive-filters"
             @click="filterOpen = !filterOpen"
           >
-            <span aria-hidden="true">☷</span> Refine
+            <span aria-hidden="true">☷</span> {{ t('search.refine') }}
             <b v-if="activeFilterCount">{{ activeFilterCount }}</b>
           </button>
-          <p><strong>{{ filteredPhotos.length }}</strong> {{ filteredPhotos.length === 1 ? 'memory' : 'memories' }} found</p>
+          <button
+            class="select-mode-toggle"
+            :class="{ active: selectionMode }"
+            type="button"
+            :aria-pressed="selectionMode"
+            :title="selectionMode ? t('selection.modeHint') : t('selection.mode')"
+            @click="selectionMode = !selectionMode"
+          ><span aria-hidden="true">{{ selectionMode ? '✓' : '□' }}</span> {{ selectionMode ? t('selection.modeOn') : t('selection.mode') }}</button>
+          <p><strong>{{ filteredPhotos.length }}</strong> {{ filteredPhotos.length === 1 ? t('search.memory') : t('search.memories') }} {{ filteredPhotos.length === 1 ? t('search.foundOne') : t('search.found') }}</p>
         </div>
-        <p class="local-note"><span aria-hidden="true">○</span> Search runs entirely in your browser</p>
+        <p class="local-note"><span aria-hidden="true">○</span> {{ t('search.local') }}</p>
       </div>
 
       <div class="archive-layout">
@@ -132,12 +144,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         </aside>
 
         <main class="results-area">
-          <div v-if="error" class="error-state" role="alert">{{ error }}</div>
+          <div v-if="error" class="error-state" role="alert">{{ t('error.archive') }}</div>
           <PhotoGrid
             v-else
-            :photos="filteredPhotos"
+            :photos="displayedPhotos"
             :loading="loading"
             :selected-ids="selectedIds"
+            :selection-mode="selectionMode"
             @open="activePhoto = $event"
             @toggle="toggleSelected"
             @clear="resetSearch"
@@ -151,11 +164,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         <span class="selection-stack" aria-hidden="true">
           <i v-for="n in Math.max(1, Math.min(selectedPhotos, 3))" :key="n"></i>
         </span>
-        <span><strong>{{ selectedPhotos || 'No' }} {{ selectedPhotos === 1 ? 'photo' : 'photos' }}</strong><small>{{ selectedPhotos ? 'in your memory set' : 'Select photos to build a set' }}</small></span>
+        <span><strong>{{ selectedPhotos ? `${selectedPhotos} ${selectedPhotos === 1 ? t('selection.photo') : t('selection.photos')}` : t('selection.empty') }}</strong><small>{{ selectedPhotos ? t('selection.inSet') : t('selection.prompt') }}</small></span>
       </div>
       <div>
-        <button v-if="selectedPhotos" class="text-button" type="button" @click="selectedIds = []">Clear</button>
-        <button class="primary-button" type="button" :disabled="!selectedPhotos" @click="shareOpen = true">Preview private share <span aria-hidden="true">↗</span></button>
+        <button v-if="selectedPhotos" class="text-button" type="button" @click="selectedIds = []">{{ t('selection.clear') }}</button>
+        <button class="primary-button" type="button" :disabled="!selectedPhotos" @click="shareOpen = true">{{ t('selection.share') }} <span aria-hidden="true">↗</span></button>
       </div>
     </div>
 

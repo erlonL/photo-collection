@@ -12,7 +12,8 @@ Explore the public demo at **https://erlonl.github.io/photo-collection/**.
 
 The showcase is self-contained and runs entirely in the browser. It includes:
 
-- bilingual, memory-led semantic search over the repository's real sample photographs
+- bilingual, memory-led semantic search over the repository's real sample photographs, with browser-language detection and a saved 🇧🇷/🇺🇸 preference
+- a fast Select mode: click or tap to curate, double-click to inspect, with explicit accessible controls
 - theme, palette, and date filters
 - tactile 3D photo details with contextual notes
 - a local memory-set and clearly labeled private-sharing simulation
