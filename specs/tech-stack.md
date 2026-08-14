@@ -3,6 +3,7 @@
 ## Direction
 Adopt a backend-heavy-early architecture while preserving the existing Vue 3 + Vite + TypeScript frontend as the primary user interface.
 Backend implementation is Python-first using FastAPI with Clean Architecture and Domain-Driven Design (DDD).
+A local Python CLI ingestion interface is the planned first registration surface before the broader API-first backend is complete.
 
 ## Frontend Baseline
 - Framework: Vue 3
@@ -11,6 +12,7 @@ Backend implementation is Python-first using FastAPI with Clean Architecture and
 - Routing/UI structure: current component + router architecture in `src/`
 
 ## Backend and Retrieval Platform
+- Local ingestion interface: Python CLI workflow for source discovery, staged semantic enrichment, review, and publish of photographer-managed photo drops.
 - API layer: FastAPI service exposing ingestion, indexing, search, sharing, and download endpoints.
 - Architecture requirement: Clean Architecture + DDD with explicit domain, application, infrastructure, and interface layers.
 - Metadata store: Structured records for photo identity, capture context, and derived annotations.
@@ -25,6 +27,11 @@ Backend implementation is Python-first using FastAPI with Clean Architecture and
 - Default mode: local open-source embedding model execution for zero recurring API cost.
 - Optional mode: API-key provider support for users that prefer managed embeddings or cannot run local models.
 - Runtime selection: provider mode must be configurable (`local` or `api`) without changing application business logic.
+
+## Managed Semantic Annotation
+- Initial managed annotation path: OpenAI Batch for multimodal description generation over resized photo derivatives.
+- Output language default: Portuguese user-facing semantic fields.
+- Publish contract: richer staged metadata may exist internally, but published artifacts must remain compatible with the current JSONL-driven frontend until backend APIs replace that contract.
 
 ## Deployment Profile
 - Primary target: run locally for photographer-managed usage.

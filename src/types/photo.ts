@@ -5,11 +5,21 @@ export interface Photo {
   thumbUrl: string
   dateTaken: Date
   description: string
+  location: string
+  camera: string
+  note: string
+  searchTerms: string[]
+  localized?: Partial<Record<'en' | 'pt-BR', {
+    description: string
+    location: string
+    note: string
+  }>>
   filters?: {
     tags?: string[]
     colors?: Array<{
       label: string
       hex: string
+      family: string
     }>
   }
   cameraProperties?: any
@@ -18,6 +28,11 @@ export interface Photo {
 export interface SearchFilters {
   tags?: string[]
   colors?: string[]
-  dateFrom?: Date
-  dateTo?: Date
+  day?: string
+}
+
+export interface PhotoColor {
+  label: string
+  hex: string
+  family: string
 }
