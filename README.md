@@ -167,3 +167,16 @@ To replace the logo, keep this filename/path in your repo and swap only the file
 README uses:
 
 - `<img src="docs/semantic-lens-logo.svg" ... />`
+
+## License
+
+Copyright 2026 erlonL. This project is available under the
+[PolyForm Noncommercial License 1.0.0](LICENSE).
+
+You may copy, fork, modify, and contribute to the project for non-commercial
+purposes. Commercial use is not permitted without separate written permission
+from the author. Copies and forks must retain the attribution in [NOTICE](NOTICE),
+which identifies erlonL as the project's original creator and conceiver.
+
+By submitting a contribution, you agree to license that contribution under the
+same terms.
