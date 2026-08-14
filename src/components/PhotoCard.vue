@@ -1,85 +1,47 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import PolaroidPhoto3D from "./PolaroidPhoto3D.vue";
+import type { Photo } from '../types/photo'
 
-defineProps<{ thumbUrl: string, imgUrl: string, description: string, id: string }>()
+defineProps<{ photo: Photo; selected: boolean; priority?: boolean }>()
 
-const isZoomed = ref(false)
-const scale = ref(1)
-const position = ref({ x: 0, y: 0 })
+defineEmits<{
+  open: [photo: Photo]
+  toggle: [photo: Photo]
+}>()
 
-const toggleZoom = () => {
-  isZoomed.value = !isZoomed.value
-  scale.value = 1
-  position.value = { x: 0, y: 0 }
-}
-
-watch(isZoomed, (newValue) => {
-  if (newValue) {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        isZoomed.value = false
-      }
-    }
-    window.addEventListener('keydown', handleEscape)
-    
-    // Cleanup quando o zoom é fechado
-    return () => {
-      window.removeEventListener('keydown', handleEscape)
-    }
-  }
-})
+const formatDate = (date: Date) => new Intl.DateTimeFormat('en', {
+  month: 'short', day: 'numeric', year: 'numeric'
+}).format(date)
 </script>
 
 <template>
-  <div 
-    id="img-container" 
-    class="shadow-lg hover:scale-105 transition-transform duration-300 ease-in-out rounded-lg overflow-hidden"
-    :class="{ 'inset-0 bg-gray-500/60': isZoomed }"
-  >
-    <img :src="thumbUrl" alt="Photo" @click="toggleZoom" />
-  </div>
+  <article class="photo-card" :class="{ selected }">
+    <button class="photo-open" type="button" @click="$emit('open', photo)">
+      <span class="photo-frame">
+        <img
+          :src="photo.thumbUrl"
+          :alt="photo.description"
+          :loading="priority ? 'eager' : 'lazy'"
+          :fetchpriority="priority ? 'high' : 'auto'"
+          width="760"
+          height="428"
+        />
+        <span class="photo-reveal">Open memory <span aria-hidden="true">↗</span></span>
+      </span>
+      <span class="photo-caption">
+        <span class="photo-description">{{ photo.description }}</span>
+        <span class="photo-meta">{{ formatDate(photo.dateTaken) }} · {{ photo.location }}</span>
+      </span>
+    </button>
 
-  <!-- Overlay com imagem em zoom -->
-  <Teleport to="body">
-    <transition name="fade">
-      <div v-if="isZoomed" class="fixed inset-0 z-50 justify-center items-center flex">
-        <!-- backdrop -->
-        <div
-          class="absolute inset-0 bg-slate-950/30 backdrop-blur-sm"
-          @click="isZoomed = false"
-        ></div>
-
-        <!-- content -->
-        <div class="z-10 flex h-5/6 w-8/12 items-center justify-center p-6">
-          <PolaroidPhoto3D
-            :id="id"
-            :imageUrl="imgUrl"
-            :backText="description"
-          />
-        </div>
-      </div>
-    </transition>
-  </Teleport>
+    <button
+      class="select-photo"
+      type="button"
+      :class="{ selected }"
+      :aria-label="selected ? `Remove ${photo.fileName} from selection` : `Add ${photo.fileName} to selection`"
+      :aria-pressed="selected"
+      @click="$emit('toggle', photo)"
+    >
+      <span aria-hidden="true">{{ selected ? '✓' : '+' }}</span>
+    </button>
+  </article>
 </template>
-
-<style scoped>
-#img-container img {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: hidden;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-</style>

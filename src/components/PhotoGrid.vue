@@ -1,107 +1,40 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import PhotoCard from './PhotoCard.vue'
 import type { Photo } from '../types/photo'
 
-const props = defineProps<{
-  photos: Photo[]
-  loading?: boolean
+defineProps<{ photos: Photo[]; loading?: boolean; selectedIds: string[] }>()
+
+defineEmits<{
+  open: [photo: Photo]
+  toggle: [photo: Photo]
+  clear: []
 }>()
-
-const containerRef = ref<HTMLElement | null>(null);
-const columns = ref(4);
-
-const PHOTO_WIDTH = 270;
-const GAP = 16;
-
-function updateColumns() {
-  const el = containerRef.value;
-  if (!el) return;
-
-  const containerWidth = el.offsetWidth;
-  const cols = Math.max(
-    1,
-    Math.floor((containerWidth + GAP) / (PHOTO_WIDTH + GAP))
-  );
-  columns.value = cols;
-}
-
-const gridStyle = computed(() => ({
-  gridTemplateColumns: `repeat(${columns.value}, minmax(0, ${PHOTO_WIDTH}px))`,
-}));
-
-let ro: ResizeObserver | null = null;
-
-onMounted(async () => {
-  await nextTick();
-  updateColumns();
-
-  if ("ResizeObserver" in window) {
-    ro = new ResizeObserver(() => updateColumns());
-    if (containerRef.value) ro.observe(containerRef.value);
-  } else {
-    window.addEventListener("resize", updateColumns, { passive: true });
-  }
-});
-
-onBeforeUnmount(() => {
-  if (ro) {
-    ro.disconnect();
-    ro = null;
-  } else {
-    window.removeEventListener("resize", updateColumns);
-  }
-});
-
-// add timestamp to photos to force re-render
-const photosWithTimestamps = computed(() => {
-  return props.photos.map(photo => ({
-    ...photo,
-    imgUrl: `${photo.imgUrl}?t=${Date.now()}`
-  }))
-})
-
 </script>
 
 <template>
-  <div v-if="loading" class="loading">
-    Carregando...
+  <div v-if="loading" class="photo-grid" aria-label="Loading photographs" aria-busy="true">
+    <div v-for="item in 6" :key="item" class="photo-skeleton" aria-hidden="true">
+      <span></span><i></i><i></i>
+    </div>
   </div>
-  
-  <div v-else-if="photos.length === 0" class="empty">
-    Nenhuma imagem encontrada
-  </div>
-  
-  <div v-else ref="containerRef" class="photo-grid" :style="gridStyle">
-    <PhotoCard 
-      v-for="photo in photosWithTimestamps" 
-      :id="photo.id"
-      :imgUrl="photo.imgUrl" 
-      :thumbUrl="photo.thumbUrl"
-      :description="photo.description"
+
+  <section v-else-if="photos.length === 0" class="empty-state">
+    <span class="empty-glyph" aria-hidden="true">⌁</span>
+    <p class="eyebrow">Nothing lost</p>
+    <h2>That memory is hiding well.</h2>
+    <p>Try fewer words, a broader color, or clear the filters to see the whole archive.</p>
+    <button class="primary-button" type="button" @click="$emit('clear')">Show every photo</button>
+  </section>
+
+  <div v-else id="photo-grid" class="photo-grid" aria-live="polite">
+    <PhotoCard
+      v-for="(photo, index) in photos"
+      :key="photo.id"
+      :photo="photo"
+      :selected="selectedIds.includes(photo.id)"
+      :priority="index < 3"
+      @open="$emit('open', $event)"
+      @toggle="$emit('toggle', $event)"
     />
   </div>
 </template>
-
-<style scoped>
-.photo-grid {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem;
-  width: 100%;
-}
-
-.loading,
-.empty {
-  text-align: center;
-  padding: 3rem;
-  color: #6b7280;
-  font-size: 1.125rem;
-}
-
-@media (max-width: 768px) {
-  .photo-grid {
-    gap: 0.5rem;
-  }
-}
-</style>
