@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import logoUrl from '../../docs/semantic-lens-logo.svg?url'
 import { useLocale } from '../composables/useLocale'
 import LocaleToggle from './LocaleToggle.vue'
 
 defineEmits<{ 'start-tour': [] }>()
 
 const { t } = useLocale()
+const logoUrl = `${import.meta.env.BASE_URL}favicon.svg`
 const links = computed(() => [
   { label: t('nav.discover'), to: '/' },
   { label: t('nav.explore'), to: '/search' }
